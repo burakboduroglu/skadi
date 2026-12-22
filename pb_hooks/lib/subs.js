@@ -34,7 +34,7 @@ function startOfTodayUTC() {
 function parseDate(raw) {
   if (!raw) return null
   const d = new Date(String(raw).replace(" ", "T"))
-  return isNaN(d.getTime()) ? null : d
+  return Number.isNaN(d.getTime()) ? null : d
 }
 
 function toPbDate(year, month, day) {
@@ -53,7 +53,7 @@ function rollForward(app) {
   let records
   try {
     records = app.findRecordsByFilter("subscriptions", "status = 'active'", "next_charge", 500, 0)
-  } catch (err) {
+  } catch (_err) {
     return 0
   }
 
@@ -160,15 +160,15 @@ function readRates(rec) {
 
   const candidates = []
   if (typeof raw === "string") candidates.push(raw)
-  try { candidates.push(toString(raw)) } catch (err) {}
-  try { candidates.push(JSON.stringify(raw)) } catch (err) {}
+  try { candidates.push(toString(raw)) } catch (_err) {}
+  try { candidates.push(JSON.stringify(raw)) } catch (_err) {}
 
   for (const text of candidates) {
     if (!text) continue
     try {
       const parsed = usable(JSON.parse(text))
       if (parsed) return parsed
-    } catch (err) {}
+    } catch (_err) {}
   }
 
   console.log("[subs] cached rates unreadable, refetching")
@@ -184,7 +184,7 @@ function rates(app) {
   let rec = null
   try {
     rec = app.findFirstRecordByFilter("fx_rates", "base = 'TRY'")
-  } catch (err) {
+  } catch (_err) {
     rec = null
   }
 
@@ -316,7 +316,7 @@ function resolveLink(url) {
     let iconUrl = icon ? icon[1] : null
     // Play's og:image carries a size suffix like "=s0-br30"; pin it to one size.
     if (iconUrl && iconUrl.indexOf("play-lh.googleusercontent.com") !== -1) {
-      iconUrl = iconUrl.replace(/=[^=\/]*$/, "=s256")
+      iconUrl = iconUrl.replace(/=[^=/]*$/, "=s256")
     }
 
     return { icon: iconUrl, title: cleanTitle(title ? title[1] : null) }
