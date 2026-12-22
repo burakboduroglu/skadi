@@ -19,20 +19,28 @@ shapes what fits here.
 
 ## Getting started
 
-There is no build step and no dependency to install. The whole thing is three
-migrations, two hook files, and one HTML page.
+The page is a SolidJS + Vite app in `web/`. The build writes it to
+`pb_public/subs/`, which is not committed. The rest is the PocketBase
+migrations and hooks and the installer CLI in `bin/`.
 
 ```bash
 git clone https://github.com/burakboduroglu/skadi.git
 cd skadi
+bun install --cwd web
+bun run build      # emits pb_public/subs/
+bun run test       # unit tests (bun test)
+bun run lint       # Biome, lint only
 ```
 
-To try a change, install it into a throwaway PocketBase:
+`bun run dev` starts a local UI that proxies `/api` to a PocketBase on port 8090
+(set `SKADI_PB_PORT` to change it).
+
+To try a change, build first, then install it into a throwaway PocketBase:
 
 ```bash
 mkdir /tmp/pb && cd /tmp/pb
 # download a pocketbase binary for your platform, then:
-node ~/path/to/skadi/bin/skadi.js install .
+bun ~/path/to/skadi/bin/skadi.js install .
 ./pocketbase superuser create demo@local.test <a-password>
 ./pocketbase serve --http=127.0.0.1:8099
 ```
@@ -51,11 +59,12 @@ races a service manager doing the same and can hang the stop until it times out.
   subject under ~72 characters, reasoning in the body when the change is not
   self-evident. No emoji.
 - **English** in code, comments, commit messages and documentation. The UI
-  itself ships in Turkish and English; both dictionaries live at the top of
-  `pb_public/subs/index.html` and a new string belongs in both.
-- **No dependencies.** Not in the page, not in the hooks, not in the CLI. If a
-  change needs a library, it probably belongs outside this project.
-- **Escape anything rendered into `innerHTML`.** A subscription name can arrive
+  itself ships in Turkish and English; both dictionaries live in
+  `web/src/lib/i18n.ts` and a new string belongs in both.
+- **Few dependencies.** The page uses Solid; the hooks and the CLI use no
+  packages. If a change needs a new library, it probably belongs outside this
+  project.
+- **Do not bypass JSX escaping** with `innerHTML`. A subscription name can arrive
   from a Google Play listing rather than from a keyboard, and the page holds a
   superuser token.
 
@@ -66,3 +75,18 @@ Include the PocketBase version, how you installed Skadi, and what
 `unconverted`, which answer most "the total looks wrong" reports on their own.
 
 Never open a public issue for a security problem; see [SECURITY.md](SECURITY.md).
+
+## Releases
+
+Releases are automated by release-please (`.github/workflows/release-please.yml`).
+Conventional Commits on `main` keep a release pull request up to date; merging it
+tags the version, writes `CHANGELOG.md`, creates the GitHub release and publishes
+`@burakboduroglu/skadi` to npm. Do not bump the version or edit the changelog by
+hand.
+
+Publishing uses npm trusted publishing, so there is no npm token. The trusted
+publisher on npmjs.com must be: GitHub Actions, user `burakboduroglu`, repository
+`skadi`, workflow `release-please.yml`.
+
+To publish an existing tag again after a failed publish, run the workflow
+manually with that tag as input.

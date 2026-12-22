@@ -32,12 +32,11 @@ body:
   - type: dropdown
     id: language
     attributes:
-      label: Site language
-      description: Which language was the site in? (the `?lang=` parameter)
+      label: Interface language
+      description: Which language was selected in the app? It follows the browser language until you change it.
       options:
         - Turkish (tr)
         - English (en)
-        - German (de)
         - Not relevant
     validations:
       required: true

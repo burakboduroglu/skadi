@@ -25,9 +25,10 @@ Branch off `main`, keep the change focused, and read CONTRIBUTING.md first.
 
 ## Checklist
 
-- [ ] `bun run build` passes (this runs `tsc --noEmit` first)
+- [ ] `bun run lint` and `bun run test` pass
+- [ ] `bun run build` passes (this runs `tsc -b` first)
 - [ ] I checked the page at a narrow viewport
-- [ ] Translations are complete in `tr.ts`, `en.ts`, and `de.ts`, or the gaps are flagged below
+- [ ] Translations are complete for both `tr` and `en` in `web/src/lib/i18n.ts`, or the gaps are flagged below
 - [ ] Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, …)
 - [ ] No new dependency, or the new one is justified below
 
