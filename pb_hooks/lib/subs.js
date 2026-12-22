@@ -281,8 +281,8 @@ function headerValue(headers, name) {
   return Array.isArray(direct) ? (direct[0] || "") : String(direct)
 }
 
-// Strip the site's own name off a page title: "Hetzner - Wikipedia" is a name
-// for a subscription, "Hetzner" is.
+// Strip the site's own name off a page title: "Netflix - Wikipedia" is a name
+// for a subscription, "Netflix" is.
 function cleanTitle(raw) {
   if (!raw) return null
   return raw

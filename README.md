@@ -1,35 +1,43 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/burakboduroglu/skadi/main/assets/logo.png" alt="Skadi logo" width="112">
+<img src="assets/logo.png" alt="Skadi logo" width="128">
 
 # Skadi
 
 **Subscription tracking that rides a PocketBase instance you already run.**
 
-[![npm](https://img.shields.io/npm/v/@burakboduroglu/skadi?style=flat-square&color=000)](https://www.npmjs.com/package/@burakboduroglu/skadi)
-[![License](https://img.shields.io/npm/l/@burakboduroglu/skadi?style=flat-square&color=000)](LICENSE)
-![Self-hosted](https://img.shields.io/badge/self--hosted-only-000?style=flat-square)
-![No telemetry](https://img.shields.io/badge/telemetry-none-000?style=flat-square)
-![No Docker](https://img.shields.io/badge/Docker-not_required-000?style=flat-square&logo=docker)
-![Bun](https://img.shields.io/badge/Bun-runtime-000?style=flat-square&logo=bun)
+[**Install →**](#install)
+
+[![CI](https://img.shields.io/github/actions/workflow/status/burakboduroglu/skadi/build.yml?branch=main&label=ci&style=flat-square)](https://github.com/burakboduroglu/skadi/actions/workflows/build.yml)
+[![npm](https://img.shields.io/npm/v/%40burakboduroglu%2Fskadi?style=flat-square&logo=npm&label=npm)](https://www.npmjs.com/package/@burakboduroglu/skadi)
+[![Release](https://img.shields.io/github/v/release/burakboduroglu/skadi?style=flat-square)](https://github.com/burakboduroglu/skadi/releases)
+[![License](https://img.shields.io/github/license/burakboduroglu/skadi?style=flat-square)](https://github.com/burakboduroglu/skadi/blob/main/LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/burakboduroglu/skadi?style=flat-square)](https://github.com/burakboduroglu/skadi/commits)
+
+![PocketBase](https://img.shields.io/badge/PocketBase-backend-000?style=flat-square&logo=pocketbase)
+![SolidJS](https://img.shields.io/badge/SolidJS-1-000?style=flat-square&logo=solid)
+![Vite](https://img.shields.io/badge/Vite-8-000?style=flat-square&logo=vite)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-000?style=flat-square&logo=typescript)
+![Node.js](https://img.shields.io/badge/Node.js-18+-000?style=flat-square&logo=node.js)
+![Bun](https://img.shields.io/badge/Bun-package_manager-000?style=flat-square&logo=bun)
 
 </div>
 
 ---
 
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/burakboduroglu/skadi/main/assets/screenshot-list.png" alt="The list: totals, live rates, and every subscription with its own logo" width="620">
-
-<img src="https://raw.githubusercontent.com/burakboduroglu/skadi/main/assets/screenshot-dialog.png" alt="Adding a subscription: paste a link, the name and logo resolve server-side" width="305">
-<img src="https://raw.githubusercontent.com/burakboduroglu/skadi/main/assets/screenshot-menu.png" alt="Language and display currency, both stored per browser" width="305">
-
-</div>
-
 Skadi is not an application you deploy. It is three migrations, two hook files
 and one static page, copied into a PocketBase directory you already have. The
 database, auth, HTTP server, admin UI and backups are already running — a
 dedicated subscription tracker would duplicate all of them.
+
+<div align="center">
+
+<img src="assets/screenshot-list.png" alt="The list: totals, live rates, and every subscription with its own logo" width="620">
+
+<img src="assets/screenshot-dialog.png" alt="Adding a subscription: paste a link, the name and logo resolve server-side" width="305">
+<img src="assets/screenshot-menu.png" alt="Language and display currency, both stored per browser" width="305">
+
+</div>
 
 ## What it is
 
@@ -48,16 +56,16 @@ windows, no expiry alerting — when a deal changes you edit the number.
 
 ## Highlights
 
-|     | Feature | How it works |
-| --- | ------- | ------------ |
-| 🧩 | **No infrastructure of its own** | Files copied into an existing PocketBase. No container, no second database, no extra port. |
-| 🔗 | **Paste a link, get a name and a logo** | Play `og:image`/`og:title`, Wikimedia `File:` via the MediaWiki API, or any direct image by content type. |
-| 📅 | **Dates that move themselves** | Passed charges roll forward by cycle, clamped to an anchor day. |
-| 💱 | **Four currencies, one honest total** | Stale rates labelled, unconvertible rows counted, never zeroed. |
-| 🔒 | **Superuser-only by default** | Null API rules: anonymous and ordinary tokens get 403 before any proxy. |
-| 🌍 | **Turkish and English** | Two dictionaries and a lookup. No i18n runtime. |
-| 📵 | **No telemetry** | Two outbound requests exist: the FX quote, and the link you asked it to resolve. |
-| 📊 | **Dashboard optional** | A Glance widget is included; plain JSON for anything else; nothing at all is fine. |
+| Feature | How it works |
+| ------- | ------------ |
+| **No infrastructure of its own** | Files copied into an existing PocketBase. No container, no second database, no extra port. |
+| **Paste a link, get a name and a logo** | Play `og:image`/`og:title`, Wikimedia `File:` via the MediaWiki API, or any direct image by content type. |
+| **Dates that move themselves** | Passed charges roll forward by cycle, clamped to an anchor day. |
+| **Four currencies, one honest total** | Stale rates labelled, unconvertible rows counted, never zeroed. |
+| **Superuser-only by default** | Null API rules: anonymous and ordinary tokens get 403 before any proxy. |
+| **Turkish and English** | Two dictionaries and a lookup. No i18n runtime. |
+| **No telemetry** | Two outbound requests exist: the FX quote, and the link you asked it to resolve. |
+| **Dashboard optional** | A Glance widget is included; plain JSON for anything else; nothing at all is fine. |
 
 ## Footprint
 
@@ -97,6 +105,19 @@ skadi caddy                                    # required
 skadi glance --url https://your.host/subs/     # optional, --lang en|tr
 ```
 
+## Requirements and stack
+
+- A PocketBase directory, holding the `pocketbase` binary or a `pb_data/`.
+- Node.js 18 or later for the `skadi` CLI.
+
+PocketBase for storage, auth, HTTP and backups. JavaScript in PocketBase's hook
+runtime, and a SolidJS + Vite UI compiled to static files under
+`pb_public/subs/` — no CSS library, no UI server. Bun as the package manager.
+
+The name is Skaði, the Norse goddess of winter and the mountains, who chose a
+husband by looking only at the feet. Apt for something that makes you look at
+what you are actually paying.
+
 ## How it works
 
 ```
@@ -132,42 +153,53 @@ escaped. Details in [SECURITY.md](SECURITY.md).
 No reminders. No campaign expiry tracking. No scheduled job — rates refresh when
 something asks. No multi-user. No import.
 
-## Stack
+## Project layout
 
-PocketBase for storage, auth, HTTP and backups. JavaScript in PocketBase's hook
-runtime, and a SolidJS + Vite UI compiled to static files under
-`pb_public/subs/` — no CSS library, no UI server. Bun as the package manager.
+```
+bin/skadi.js       installer CLI: install, glance, caddy
+pb_migrations/     PocketBase collections
+pb_hooks/          server routes and logo resolution
+web/               SolidJS + Vite source of the page
+glance/            Glance widget, English and Turkish
+assets/            logo and screenshots
+deploy/            Caddy block and patch scripts
+.github/workflows/ build checks and the release pipeline
+```
 
-The name is Skaði, the Norse goddess of winter and the mountains, who chose a
-husband by looking only at the feet. Apt for something that makes you look at
-what you are actually paying.
-
-## Develop the UI
+## Development
 
 Source lives in `web/` (SolidJS + Vite, visual language shared with Nors).
 The shipped page is built output — `pb_public/subs/` is not committed; `prepack`
 builds it into the npm tarball, and CI builds it and runs the tests on every push.
 
 ```bash
-bun --cwd web install
+bun install --cwd web
 bun run build      # root script — emits pb_public/subs/
 bun run dev        # local UI; /api proxied to :8090 (SKADI_PB_PORT to move it)
 bun run test       # unit tests (bun test)
 bun run lint       # Biome, lint only; fetched by bunx, nothing to install
 ```
 
-Against a tunneled production box: `ssh -N -L 8090:127.0.0.1:8090 hetzner`,
-then `bun run dev` — the browser stays on localhost, so neither CORS nor
-Cloudflare Access is in the path.
+To update the page on an existing install by hand, run `bun run build` and copy
+the contents of `pb_public/subs/` into the `pb_public/subs/` directory of your
+PocketBase host.
 
 ## Contributing
 
 Bug reports, logo-resolution failures and translation fixes are welcome; the
-things above are not. See [CONTRIBUTING.md](CONTRIBUTING.md) and
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Security problems go through
-[a private advisory](https://github.com/burakboduroglu/skadi/security/advisories/new),
+features listed under *What it deliberately does not do* are not. Security
+problems go through [a private advisory](https://github.com/burakboduroglu/skadi/security/advisories/new),
 never a public issue.
+
+- [**Contributing guide**](CONTRIBUTING.md)
+- [**Code of Conduct**](CODE_OF_CONDUCT.md)
+- [**Security policy**](SECURITY.md)
+- [**Changelog**](CHANGELOG.md)
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
+
+<div align="center">
+<sub>Built by <a href="https://github.com/burakboduroglu">Burak Boduroğlu</a></sub>
+</div>
