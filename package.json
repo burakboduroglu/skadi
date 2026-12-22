@@ -9,6 +9,7 @@
     "build": "bun --cwd web build",
     "prepack": "bun --cwd web build",
     "preview": "bun --cwd web preview",
+    "lint": "bunx @biomejs/biome@2.6.11 lint",
     "test": "cd web && bun test"
   },
   "bin": {

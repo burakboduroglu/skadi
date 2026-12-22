@@ -65,7 +65,7 @@ migrate((app) => {
   for (const name of ["fx_rates", "subscriptions"]) {
     try {
       app.delete(app.findCollectionByNameOrId(name))
-    } catch (err) {
+    } catch (_err) {
       // already gone
     }
   }
